@@ -1,0 +1,606 @@
+{
+  "description": "Demo bundle: GraphWaveNet-GRU-LSTM vs Random Forest traffic forecasts + EV load mapping + sensor-outage robustness, for ~6 representative PeMS District 3 stations.",
+  "generated_from": {
+    "checkpoint": "artifacts/runs/20260208_214919_GraphWaveNet_GRU_LSTM/best.pt",
+    "dataset": "artifacts/pems_graph_dataset_strict.npz",
+    "device": "cuda",
+    "model_params_inferred": {
+      "residual_channels": 32,
+      "dilation_channels": 32,
+      "skip_channels": 64,
+      "end_channels": 128,
+      "kernel_size": 2,
+      "blocks": 2,
+      "layers_per_block": 4,
+      "gcn_order": 1,
+      "dropout": 0.0,
+      "use_gru": 1,
+      "use_lstm": 1,
+      "rnn_hidden": 128
+    }
+  },
+  "config": {
+    "input_length_L_hours": 24,
+    "forecast_horizon_H_hours": 72,
+    "reported_horizons_hours": [
+      12,
+      24,
+      48,
+      72
+    ],
+    "outage_rates_pct": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "outage_seed": 0,
+    "P_max_kW": 200.0,
+    "ev_horizon_hours": 24,
+    "rf_params": {
+      "n_estimators": 50,
+      "max_depth": 20,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt",
+      "n_jobs": -1,
+      "random_state": 42
+    },
+    "num_test_windows": 673,
+    "num_nodes_total": 1821
+  },
+  "units": {
+    "flow": "vehicles/hour",
+    "power": "kW",
+    "timestamps": "np.datetime64[ns] (hourly)"
+  },
+  "stations": [
+    {
+      "station_id": "308511",
+      "node_index": 0,
+      "mean_test_flow_veh_h": 288.7598876953125,
+      "ev_flow_ref_max_actual_veh_h": 956.0,
+      "ev_flow_ref_max_forecast_veh_h": 624.0684814453125
+    },
+    {
+      "station_id": "313114",
+      "node_index": 145,
+      "mean_test_flow_veh_h": 2572.900390625,
+      "ev_flow_ref_max_actual_veh_h": 5712.0,
+      "ev_flow_ref_max_forecast_veh_h": 5439.595703125
+    },
+    {
+      "station_id": "319457",
+      "node_index": 942,
+      "mean_test_flow_veh_h": 1084.129638671875,
+      "ev_flow_ref_max_actual_veh_h": 2525.0,
+      "ev_flow_ref_max_forecast_veh_h": 2338.5791015625
+    },
+    {
+      "station_id": "3016061",
+      "node_index": 1099,
+      "mean_test_flow_veh_h": 586.443359375,
+      "ev_flow_ref_max_actual_veh_h": 1597.0,
+      "ev_flow_ref_max_forecast_veh_h": 1378.8968505859375
+    },
+    {
+      "station_id": "3007033",
+      "node_index": 1056,
+      "mean_test_flow_veh_h": 278.6916809082031,
+      "ev_flow_ref_max_actual_veh_h": 632.0,
+      "ev_flow_ref_max_forecast_veh_h": 587.61767578125
+    },
+    {
+      "station_id": "3038084",
+      "node_index": 1299,
+      "mean_test_flow_veh_h": 60.48021697998047,
+      "ev_flow_ref_max_actual_veh_h": 194.0,
+      "ev_flow_ref_max_forecast_veh_h": 140.18527221679688
+    }
+  ],
+  "metrics_per_station_per_horizon": {
+    "308511": {
+      "GraphWaveNet-GRU-LSTM": {
+        "12": {
+          "MAE": 103.59871673583984,
+          "RMSE": 142.15846252441406
+        },
+        "24": {
+          "MAE": 105.02427673339844,
+          "RMSE": 136.75390625
+        },
+        "48": {
+          "MAE": 100.69366455078125,
+          "RMSE": 129.70481872558594
+        },
+        "72": {
+          "MAE": 104.81657409667969,
+          "RMSE": 134.62637329101562
+        }
+      },
+      "RandomForest": {
+        "12": {
+          "MAE": 88.80293273925781,
+          "RMSE": 117.82020568847656
+        },
+        "24": {
+          "MAE": 92.31964874267578,
+          "RMSE": 121.26763916015625
+        },
+        "48": {
+          "MAE": 96.9483642578125,
+          "RMSE": 130.69908142089844
+        },
+        "72": {
+          "MAE": 100.95039367675781,
+          "RMSE": 134.5546112060547
+        }
+      }
+    },
+    "313114": {
+      "GraphWaveNet-GRU-LSTM": {
+        "12": {
+          "MAE": 235.8688507080078,
+          "RMSE": 338.0606994628906
+        },
+        "24": {
+          "MAE": 252.44747924804688,
+          "RMSE": 377.70843505859375
+        },
+        "48": {
+          "MAE": 283.61572265625,
+          "RMSE": 447.836181640625
+        },
+        "72": {
+          "MAE": 305.5660705566406,
+          "RMSE": 486.25286865234375
+        }
+      },
+      "RandomForest": {
+        "12": {
+          "MAE": 238.48406982421875,
+          "RMSE": 409.9269714355469
+        },
+        "24": {
+          "MAE": 235.54327392578125,
+          "RMSE": 425.6548767089844
+        },
+        "48": {
+          "MAE": 244.27865600585938,
+          "RMSE": 445.5816345214844
+        },
+        "72": {
+          "MAE": 255.72982788085938,
+          "RMSE": 456.0078430175781
+        }
+      }
+    },
+    "319457": {
+      "GraphWaveNet-GRU-LSTM": {
+        "12": {
+          "MAE": 152.9168701171875,
+          "RMSE": 226.6661376953125
+        },
+        "24": {
+          "MAE": 162.5744171142578,
+          "RMSE": 231.5426483154297
+        },
+        "48": {
+          "MAE": 162.79893493652344,
+          "RMSE": 228.54490661621094
+        },
+        "72": {
+          "MAE": 155.83827209472656,
+          "RMSE": 215.0565185546875
+        }
+      },
+      "RandomForest": {
+        "12": {
+          "MAE": 127.34205627441406,
+          "RMSE": 217.16171264648438
+        },
+        "24": {
+          "MAE": 126.40103912353516,
+          "RMSE": 216.25477600097656
+        },
+        "48": {
+          "MAE": 139.22219848632812,
+          "RMSE": 240.3324737548828
+        },
+        "72": {
+          "MAE": 141.1099853515625,
+          "RMSE": 242.1328125
+        }
+      }
+    },
+    "3016061": {
+      "GraphWaveNet-GRU-LSTM": {
+        "12": {
+          "MAE": 89.30711364746094,
+          "RMSE": 127.90528869628906
+        },
+        "24": {
+          "MAE": 94.62894439697266,
+          "RMSE": 140.62747192382812
+        },
+        "48": {
+          "MAE": 109.44929504394531,
+          "RMSE": 165.0808563232422
+        },
+        "72": {
+          "MAE": 118.88243103027344,
+          "RMSE": 175.79534912109375
+        }
+      },
+      "RandomForest": {
+        "12": {
+          "MAE": 90.58480834960938,
+          "RMSE": 152.29795837402344
+        },
+        "24": {
+          "MAE": 90.23048400878906,
+          "RMSE": 156.51651000976562
+        },
+        "48": {
+          "MAE": 94.2584228515625,
+          "RMSE": 164.8233642578125
+        },
+        "72": {
+          "MAE": 100.6418685913086,
+          "RMSE": 172.07708740234375
+        }
+      }
+    },
+    "3007033": {
+      "GraphWaveNet-GRU-LSTM": {
+        "12": {
+          "MAE": 41.403560638427734,
+          "RMSE": 56.68865203857422
+        },
+        "24": {
+          "MAE": 43.34805679321289,
+          "RMSE": 60.497352600097656
+        },
+        "48": {
+          "MAE": 47.073463439941406,
+          "RMSE": 66.24093627929688
+        },
+        "72": {
+          "MAE": 48.95402908325195,
+          "RMSE": 70.32101440429688
+        }
+      },
+      "RandomForest": {
+        "12": {
+          "MAE": 44.34906768798828,
+          "RMSE": 63.96992492675781
+        },
+        "24": {
+          "MAE": 45.72574234008789,
+          "RMSE": 66.69222259521484
+        },
+        "48": {
+          "MAE": 46.154720306396484,
+          "RMSE": 67.72311401367188
+        },
+        "72": {
+          "MAE": 46.7513313293457,
+          "RMSE": 68.04203796386719
+        }
+      }
+    },
+    "3038084": {
+      "GraphWaveNet-GRU-LSTM": {
+        "12": {
+          "MAE": 12.009063720703125,
+          "RMSE": 16.655153274536133
+        },
+        "24": {
+          "MAE": 12.264368057250977,
+          "RMSE": 16.688838958740234
+        },
+        "48": {
+          "MAE": 11.960973739624023,
+          "RMSE": 16.843957901000977
+        },
+        "72": {
+          "MAE": 12.736815452575684,
+          "RMSE": 17.638835906982422
+        }
+      },
+      "RandomForest": {
+        "12": {
+          "MAE": 10.821551322937012,
+          "RMSE": 15.582783699035645
+        },
+        "24": {
+          "MAE": 11.205267906188965,
+          "RMSE": 16.06020164489746
+        },
+        "48": {
+          "MAE": 11.47933292388916,
+          "RMSE": 16.666057586669922
+        },
+        "72": {
+          "MAE": 11.52087116241455,
+          "RMSE": 16.794706344604492
+        }
+      }
+    }
+  },
+  "outage_mae72_per_station_per_rate": {
+    "308511": {
+      "0%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 104.81657409667969,
+          "RMSE72": 134.62637329101562
+        },
+        "RandomForest": {
+          "MAE72": 100.95039367675781,
+          "RMSE72": 134.5546112060547
+        }
+      },
+      "10%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 105.97662353515625,
+          "RMSE72": 136.88722229003906
+        },
+        "RandomForest": {
+          "MAE72": 106.13294219970703,
+          "RMSE72": 143.16595458984375
+        }
+      },
+      "20%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 107.55504608154297,
+          "RMSE72": 137.3427276611328
+        },
+        "RandomForest": {
+          "MAE72": 113.24862670898438,
+          "RMSE72": 149.7117462158203
+        }
+      },
+      "30%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 108.77925109863281,
+          "RMSE72": 140.52365112304688
+        },
+        "RandomForest": {
+          "MAE72": 116.64745330810547,
+          "RMSE72": 155.73497009277344
+        }
+      }
+    },
+    "313114": {
+      "0%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 305.5660705566406,
+          "RMSE72": 486.25286865234375
+        },
+        "RandomForest": {
+          "MAE72": 255.72982788085938,
+          "RMSE72": 456.0078430175781
+        }
+      },
+      "10%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 356.0388488769531,
+          "RMSE72": 545.8432006835938
+        },
+        "RandomForest": {
+          "MAE72": 376.0166320800781,
+          "RMSE72": 693.0932006835938
+        }
+      },
+      "20%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 394.9126892089844,
+          "RMSE72": 597.6336669921875
+        },
+        "RandomForest": {
+          "MAE72": 463.4588623046875,
+          "RMSE72": 831.0904541015625
+        }
+      },
+      "30%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 425.0497741699219,
+          "RMSE72": 630.3594970703125
+        },
+        "RandomForest": {
+          "MAE72": 566.36962890625,
+          "RMSE72": 939.7020874023438
+        }
+      }
+    },
+    "319457": {
+      "0%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 155.83827209472656,
+          "RMSE72": 215.0565185546875
+        },
+        "RandomForest": {
+          "MAE72": 141.1099853515625,
+          "RMSE72": 242.1328125
+        }
+      },
+      "10%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 167.72866821289062,
+          "RMSE72": 232.7156982421875
+        },
+        "RandomForest": {
+          "MAE72": 172.64718627929688,
+          "RMSE72": 294.69354248046875
+        }
+      },
+      "20%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 195.28561401367188,
+          "RMSE72": 261.9949645996094
+        },
+        "RandomForest": {
+          "MAE72": 222.58396911621094,
+          "RMSE72": 368.7574462890625
+        }
+      },
+      "30%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 210.21719360351562,
+          "RMSE72": 280.7917785644531
+        },
+        "RandomForest": {
+          "MAE72": 253.02493286132812,
+          "RMSE72": 401.9134216308594
+        }
+      }
+    },
+    "3016061": {
+      "0%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 118.88243103027344,
+          "RMSE72": 175.79534912109375
+        },
+        "RandomForest": {
+          "MAE72": 100.6418685913086,
+          "RMSE72": 172.07708740234375
+        }
+      },
+      "10%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 130.144775390625,
+          "RMSE72": 187.0054931640625
+        },
+        "RandomForest": {
+          "MAE72": 129.23095703125,
+          "RMSE72": 215.7149200439453
+        }
+      },
+      "20%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 139.7249298095703,
+          "RMSE72": 195.64613342285156
+        },
+        "RandomForest": {
+          "MAE72": 149.1330108642578,
+          "RMSE72": 238.51016235351562
+        }
+      },
+      "30%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 148.00958251953125,
+          "RMSE72": 199.38795471191406
+        },
+        "RandomForest": {
+          "MAE72": 175.1553955078125,
+          "RMSE72": 265.66302490234375
+        }
+      }
+    },
+    "3007033": {
+      "0%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 48.95402908325195,
+          "RMSE72": 70.32101440429688
+        },
+        "RandomForest": {
+          "MAE72": 46.7513313293457,
+          "RMSE72": 68.04203796386719
+        }
+      },
+      "10%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 51.522056579589844,
+          "RMSE72": 73.20223999023438
+        },
+        "RandomForest": {
+          "MAE72": 56.428462982177734,
+          "RMSE72": 84.70702362060547
+        }
+      },
+      "20%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 52.74219512939453,
+          "RMSE72": 74.75897979736328
+        },
+        "RandomForest": {
+          "MAE72": 60.75386428833008,
+          "RMSE72": 90.7794189453125
+        }
+      },
+      "30%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 54.95899963378906,
+          "RMSE72": 75.87007141113281
+        },
+        "RandomForest": {
+          "MAE72": 67.02473449707031,
+          "RMSE72": 100.4012680053711
+        }
+      }
+    },
+    "3038084": {
+      "0%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 12.736815452575684,
+          "RMSE72": 17.638835906982422
+        },
+        "RandomForest": {
+          "MAE72": 11.52087116241455,
+          "RMSE72": 16.794706344604492
+        }
+      },
+      "10%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 14.113211631774902,
+          "RMSE72": 19.530277252197266
+        },
+        "RandomForest": {
+          "MAE72": 13.708765029907227,
+          "RMSE72": 20.043325424194336
+        }
+      },
+      "20%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 14.732627868652344,
+          "RMSE72": 20.161277770996094
+        },
+        "RandomForest": {
+          "MAE72": 15.428693771362305,
+          "RMSE72": 22.415761947631836
+        }
+      },
+      "30%": {
+        "GraphWaveNet-GRU-LSTM": {
+          "MAE72": 16.368812561035156,
+          "RMSE72": 21.7329158782959
+        },
+        "RandomForest": {
+          "MAE72": 18.519775390625,
+          "RMSE72": 25.59229850769043
+        }
+      }
+    }
+  },
+  "arrays": {
+    "stations": "(6,) station IDs; column order for every (S, n_sel) array",
+    "station_node_index": "(6,) node index of each station in the full dataset",
+    "horizons": "(4,) = [12,24,48,72] hours; column order for mae_*/rmse_*",
+    "outage_rates_pct": "(4,) = [0,10,20,30]; axis-0 order for outage_gwn_72/outage_rf_72",
+    "timestamps_h{H}": "(S,) datetime64 target time of each H-hour forecast",
+    "true_h{H}": "(S, 6) ground-truth flow [veh/h] at horizon H",
+    "gwn_h{H}": "(S, 6) GraphWaveNet-GRU-LSTM forecast [veh/h] at horizon H",
+    "rf_h{H}": "(S, 6) Random Forest forecast [veh/h] at horizon H",
+    "mae_gwn / rmse_gwn": "(6, 4) GraphWaveNet-GRU-LSTM error [veh/h], rows=stations cols=horizons",
+    "mae_rf / rmse_rf": "(6, 4) Random Forest error [veh/h], rows=stations cols=horizons",
+    "ev_timestamps": "(S,) datetime64 for the EV curves (EV_HORIZON grid)",
+    "ev_load_actual_kw": "(S, 6) EV load from ground-truth flow [kW]",
+    "ev_load_forecast_kw": "(S, 6) EV load from GraphWaveNet-GRU-LSTM forecast [kW]",
+    "ev_flow_ref_max_actual": "(6,) per-station denominator max(actual flow) for ev_load_actual_kw [veh/h]",
+    "ev_flow_ref_max_forecast": "(6,) per-station denominator max(forecast flow) for ev_load_forecast_kw [veh/h]",
+    "outage_timestamps_72": "(S,) datetime64 for the 72h outage forecasts",
+    "outage_true_72": "(S, 6) ground-truth flow [veh/h] at 72h",
+    "outage_gwn_72": "(4, S, 6) GraphWaveNet-GRU-LSTM 72h forecast per outage rate [veh/h]",
+    "outage_rf_72": "(4, S, 6) Random Forest 72h forecast per outage rate [veh/h]"
+  },
+  "ev_mapping_note": "P_EV(t) = P_max * q(t) / max(q), with P_max=200 kW (thesis form). Each curve is normalised by its OWN per-station maximum on the EV_HORIZON=24h grid: ev_load_actual_kw uses max(actual flow) (ev_flow_ref_max_actual) and ev_load_forecast_kw uses max(forecast flow) (ev_flow_ref_max_forecast), so both curves peak at 200 kW."
+}
