@@ -23,6 +23,15 @@ curves, and stress-tests both models under sensor outage.
 
 ![Dashboard screenshot](screenshot.png)
 
+## Try it live
+
+**▶ [Open the live demo](https://fff313cbd00954eefd.gradio.live)**
+
+> **Note:** this is a temporary preview link (Gradio share tunnel). It is only up while the app is
+> running on the author's machine and expires about a week after launch. If it is dead, run the app
+> locally with the two commands under [Run locally](#run-locally) below; it needs no GPU, no model
+> weights, and no inference.
+
 ## What the dashboard shows
 
 **Headline bar.** Four stat cards summarising the result, all computed from the bundle at load
@@ -65,10 +74,15 @@ All arrays cover 673 hourly test windows (Dec 2024). Flow is in vehicles/hour; p
 
 ## Run locally
 
+Needs Python 3.10+. No GPU, no model weights, no inference: everything is read from `bundle.npz`.
+
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
+
+Then open <http://127.0.0.1:7860>. To expose a temporary public link of your own, run
+`EV_SHARE=1 python app.py`.
 
 ## Links
 

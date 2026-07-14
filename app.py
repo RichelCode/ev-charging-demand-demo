@@ -9,6 +9,7 @@ every view is a slice of cached arrays, so interaction is instant.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import gradio as gr
@@ -829,8 +830,10 @@ with gr.Blocks(title="EV Charging Demand Forecasting | GraphWaveNet-GRU-LSTM") a
     demo.load(render, inputs=inputs, outputs=outputs, show_progress="hidden")
 
 if __name__ == "__main__":
+    # EV_SHARE=1 publishes a temporary public *.gradio.live link for this process.
     demo.launch(
         theme=gr.themes.Soft(font=["Inter", "system-ui", "sans-serif"]),
         css=CSS,
         js=FORCE_LIGHT,
+        share=os.environ.get("EV_SHARE") == "1",
     )
