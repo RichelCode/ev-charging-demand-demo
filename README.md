@@ -25,12 +25,11 @@ curves, and stress-tests both models under sensor outage.
 
 ## Try it live
 
-**▶ [Open the live demo](https://fff313cbd00954eefd.gradio.live)**
+**▶ [richelcode.github.io/ev-charging-demand-demo](https://richelcode.github.io/ev-charging-demand-demo/)**
 
-> **Note:** this is a temporary preview link (Gradio share tunnel). It is only up while the app is
-> running on the author's machine and expires about a week after launch. If it is dead, run the app
-> locally with the two commands under [Run locally](#run-locally) below; it needs no GPU, no model
-> weights, and no inference.
+Free, permanent, and always on. Because the model does no inference at run time, the dashboard is
+shipped as a single self-contained page: the cached results are embedded as JSON and Plotly.js
+draws the charts entirely in your browser. No server, no cold start, nothing to wake up.
 
 ## What the dashboard shows
 
@@ -83,6 +82,22 @@ python app.py
 
 Then open <http://127.0.0.1:7860>. To expose a temporary public link of your own, run
 `EV_SHARE=1 python app.py`.
+
+## The two builds
+
+| | What it is | Where it runs |
+| --- | --- | --- |
+| `app.py` | The Gradio app | Locally, or any host that runs Python |
+| `docs/index.html` | Static build of the same dashboard, data embedded | GitHub Pages (the live link above) |
+
+The static page is generated from the same bundle, so the two never drift:
+
+```bash
+python build_static.py     # regenerate docs/index.html
+```
+
+Metric values are embedded at full precision and only rounded for display; the traffic-flow series
+are rounded to whole vehicles/hour to keep the payload small (109 KB gzipped).
 
 ## Links
 
